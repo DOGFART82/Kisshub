@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HANAN 🦋 | KISS HUB DZ</title>
+    <!-- استيراد خطوط جوجل العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --tg-color: #0088cc;
+            --bg-dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* حاوية الصفحة الرئيسية */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: radial-gradient(circle at top, #1e1e1e 0%, #0a0a0a 100%);
+        }
+
+        /* بروفيل تيك توك الدائري */
+        .profile-wrapper {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 25px rgba(233, 30, 99, 0.5);
+            background-color: #222; /* لون احتياطي في حال تأخر تحميل الصورة */
+        }
+
+        /* تأثير النبض خلف الصورة */
+        .profile-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            70% { transform: scale(1.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        /* العنوان والنصوص */
+        .badge {
+            background: linear-gradient(45deg, #ff0055, #ff5e00);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        .butterfly {
+            display: inline-block;
+            filter: drop-shadow(0 0 8px var(--primary-color));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .description {
+            color: #ccc;
+            max-width: 500px;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* منطقة الأزرار */
+        .cta-container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .btn-telegram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--tg-color);
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .btn-telegram:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 136, 204, 0.5);
+        }
+
+        .btn-telegram svg {
+            width: 30px;
+            height: 30px;
+            margin-left: 12px;
+            fill: white;
+        }
+
+        .free-tag {
+            color: #00ff88;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            background: rgba(0, 255, 136, 0.1);
+            padding: 5px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        /* الشراكة */
+        .partnership {
+            margin-top: auto;
+            padding-top: 3rem;
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kiss-hub {
+            color: #fff;
+            border: 1px solid #444;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* أنيميشن الظهور */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnim 1s ease-out forwards;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الوسم العلوي -->
+        <div class="badge fade-in">CONTENT CREATOR 🇩🇿</div>
+
+        <!-- صورة البروفيل (اللوغو الجديد) -->
+        <div class="profile-wrapper fade-in delay-1">
+            <img src="Logo.png" alt="HANAN Profile Logo" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=H&background=e91e63&color=fff'">
+        </div>
+
+        <!-- الاسم -->
+        <h1 class="fade-in delay-1">HANAN <span class="butterfly">🦋</span></h1>
+        
+        <!-- الوصف -->
+        <p class="description fade-in delay-2">
+            محتوى محلي قوي وحصري. انضم إلينا الآن لمشاهدة أقوى الفيديوهات بالتعاون مع <strong>KISS HUB</strong>.
+        </p>
+
+        <!-- زر الاشتراك -->
+        <div class="cta-container fade-in delay-3">
+            <a href="https://t.me/kisshubdz" class="btn-telegram">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                اشترك في القناة
+            </a>
+            <span class="free-tag">الاشتراك مجاني تماماً ✅</span>
+        </div>
+
+        <!-- الشراكة -->
+        <div class="partnership fade-in delay-3">
+            OFFICIAL PARTNER OF <span class="kiss-hub">KISS HUB 🇩🇿</span>
+        </div>
+    </div>
+
+</body>
+</html>
+
